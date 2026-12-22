@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+Spec v2.4. Reference implementations: documentation only.
+
+### Added
+- §4.1.1 defines the `"dynamic_circuits"` feature: classical feed-forward
+  (`if` / `else`), condition evaluation, relation to `"mid_circuit_measurement"`
+
+### Changed
+- §3.3 rule 3: `validate()` MUST reject classical feed-forward on backends that
+  do not advertise `"dynamic_circuits"`, and MUST check gates inside blocks.
+  New obligation for existing backends that accept such circuits
+- §6.2: `Counts` bit order is defined over classical bits instead of qubits.
+  Unchanged for circuits that measure qubit *i* into classical bit *i*
+
 ## [0.2.0] - 2026-07-02
 
 Reference implementations synced to spec v2.1–v2.3 (they previously

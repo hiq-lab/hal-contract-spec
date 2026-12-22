@@ -4,12 +4,12 @@
 
 -- |
 -- Module      : HAL.Contract.Backend
--- Description : HAL Contract v2 (spec v2.3) — Haskell reference implementation
+-- Description : HAL Contract v2 (spec v2.4) — Haskell reference implementation
 -- License     : Apache-2.0
 -- Maintainer  : daniel@arvak.io
 --
 -- This module provides the type class and data types matching the
--- HAL Contract v2 specification (v2.3). Any quantum backend can
+-- HAL Contract v2 specification (v2.4). Any quantum backend can
 -- implement the 'Backend' type class to participate in orchestrated
 -- workflows.
 --
@@ -205,8 +205,8 @@ instance ToJSON ValidationResult
 
 -- | Measurement counts from circuit execution.
 --
--- Bitstring ordering follows OpenQASM 3 convention:
--- rightmost bit = lowest qubit index.
+-- Bitstring ordering (§6.2): rightmost bit = lowest classical bit
+-- index. If a classical bit is written more than once, the last write wins.
 newtype Counts = Counts { unCounts :: Map Text Int }
   deriving (Eq, Show, Generic)
 
@@ -286,6 +286,7 @@ class Backend b where
   -- * shot count vs 'capMaxShots'
   -- * gate support vs 'capGateSet'
   -- * if 'capMaxCircuitOps' is set, total operation count vs that limit
+  -- * classical feed-forward vs the @"dynamic_circuits"@ feature (§4.1.1)
   validate :: b -> Circuit b -> Int -> IO (Either HalError ValidationResult)
 
   -- | Submit a circuit for execution with the given shot count.
