@@ -46,6 +46,8 @@
 
 pub mod backend;
 pub mod capability;
+#[cfg(feature = "conformance")]
+pub mod conformance;
 pub mod error;
 pub mod job;
 pub mod result;

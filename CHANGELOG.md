@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Conformance suite (Rust feature `conformance`): implementations run it in
+  their own CI. Checks §3.3 rules 1, 3, 4 and 8, capability consistency, and
+  for local simulators shot counts, bit order and final job states
+- CI: the suite is tested against a mock backend, and every change is checked
+  against Arvak main (advisory, never blocks)
+
 ## [0.2.0] - 2026-07-02
 
 Reference implementations synced to spec v2.1–v2.3 (they previously
