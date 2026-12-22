@@ -323,6 +323,8 @@ class Capabilities:
     topology: Topology
     max_shots: int
     is_simulator: bool
+    #: Maximum gate operations per circuit. A conditional block counts as
+    #: both branches, nested blocks included (§4.1).
     max_circuit_ops: int | None = None
     features: list[str] = field(default_factory=list)
     noise_profile: NoiseProfile | None = None

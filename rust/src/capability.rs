@@ -39,6 +39,8 @@ pub struct Capabilities {
     /// Maximum gate operations per circuit. `None` means no backend-imposed
     /// limit (HAL Contract v2.1).
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// A conditional block counts as both branches, nested blocks included
+    /// (§4.1), so the count does not depend on which branch is taken.
     pub max_circuit_ops: Option<u32>,
     /// Whether this is a simulator (not real hardware).
     pub is_simulator: bool,

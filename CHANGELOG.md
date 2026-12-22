@@ -4,11 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-Spec v2.4. Reference implementations: documentation only.
+Spec v2.4. Reference implementations: documentation only, plus the new
+conformance suite.
 
 ### Added
 - §4.1.1 defines the `"dynamic_circuits"` feature: classical feed-forward
   (`if` / `else`), condition evaluation, relation to `"mid_circuit_measurement"`
+- §4.1 defines how conditional blocks count towards `max_circuit_ops`
+- Conformance suite (Rust feature `conformance`): implementations run it in
+  their own CI. Checks §3.3 rules 1, 3, 4 and 8, capability consistency, and
+  for local simulators shot counts, bit order and final job states
+- CI: the suite is tested against a mock backend, and every change is checked
+  against Arvak main (advisory, never blocks)
 
 ### Changed
 - §3.3 rule 3: `validate()` MUST reject classical feed-forward on backends that

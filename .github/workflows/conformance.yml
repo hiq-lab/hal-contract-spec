@@ -1,0 +1,65 @@
+name: Conformance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    name: Conformance suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test the suite against a mock backend
+        run: cargo test --manifest-path rust/Cargo.toml --features conformance
+
+  # Does Arvak main still conform to this version of the contract?
+  # Reports only: the spec may move ahead of its implementations on purpose.
+  arvak:
+    name: Arvak compatibility (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Arvak main
+        uses: actions/checkout@v5
+        with:
+          repository: hiq-lab/arvak
+          ref: main
+
+      - name: Checkout this contract revision
+        uses: actions/checkout@v5
+        with:
+          path: .hal-contract
+
+      - name: Install Arvak's pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Run Arvak's conformance tests
+        run: |
+          if [ ! -d crates/arvak-conformance ]; then
+            echo "::notice::Arvak main has no conformance tests yet; nothing to check."
+            echo "Arvak main has no conformance tests yet." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          set +e
+          cargo test -p arvak-conformance -- --nocapture 2>&1 | tee conformance.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -eq 0 ]; then
+            echo "Arvak main conforms to this contract revision." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Arvak needs an update::Arvak main does not conform to this contract revision. See the job summary."
+            {
+              echo "### Arvak main does not conform to this contract revision"
+              echo '```'
+              grep -E '^error|FAIL|does not conform|^  - ' conformance.log | head -60
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
