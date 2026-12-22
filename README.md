@@ -57,6 +57,18 @@ impl Backend<MyCircuit> for MyBackend {
 
 See [`examples/rust-mock/`](examples/rust-mock/) for a complete working example.
 
+#### Conformance suite
+
+Enable the `conformance` feature as a dev-dependency to check a backend against the spec:
+
+```rust
+use hal_contract::conformance::{check_static, check_execution};
+
+let mut report = check_static(&backend, &MyCircuitBuilder).await;
+report.extend(check_execution(&backend, &MyCircuitBuilder).await); // local simulators only
+report.assert_conforms(&[]);
+```
+
 ### Python
 
 ```python
