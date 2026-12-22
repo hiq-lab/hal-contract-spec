@@ -3,9 +3,8 @@
 //! # HAL Contract v2
 //!
 //! Bitstring ordering: the rightmost bit corresponds to the
-//! lowest-indexed qubit (OpenQASM 3 convention). For example,
-//! the string `"01"` means qubit 0 measured `1` and qubit 1
-//! measured `0`.
+//! lowest-indexed classical bit (§6.2). For example, the string
+//! `"01"` means classical bit 0 is `1` and classical bit 1 is `0`.
 
 use rustc_hash::FxHashMap;
 use serde::{Deserialize, Serialize};
@@ -13,7 +12,7 @@ use serde::{Deserialize, Serialize};
 /// Measurement counts from circuit execution.
 ///
 /// Maps bitstrings to occurrence counts. Bitstring ordering follows
-/// the OpenQASM 3 convention (rightmost bit = lowest qubit index).
+/// §6.2 (rightmost bit = lowest classical bit index, last write wins).
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Counts {
     /// Map from bitstring to count.

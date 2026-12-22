@@ -31,7 +31,7 @@ use crate::error::HalError;
 use crate::job::JobStatus;
 
 /// Spec version the checks are written against.
-pub const SPEC_VERSION: &str = "2.3";
+pub const SPEC_VERSION: &str = "2.4";
 
 /// Gate name that no backend supports.
 pub const UNSUPPORTED_GATE: &str = "hal_conformance_unsupported";

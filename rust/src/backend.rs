@@ -90,6 +90,7 @@ pub trait Backend<C: Sync>: Send + Sync {
     /// - Shot count vs `capabilities().max_shots`
     /// - Gate support vs `capabilities().gate_set`
     /// - Total operation count vs `capabilities().max_circuit_ops` (if set)
+    /// - Classical feed-forward vs the `"dynamic_circuits"` feature (§4.1.1)
     ///
     /// Returns a three-state result: `Valid`, `Invalid`, or
     /// `RequiresTranspilation`. The third state lets an orchestrator

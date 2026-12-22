@@ -323,6 +323,8 @@ class Capabilities:
     topology: Topology
     max_shots: int
     is_simulator: bool
+    #: Maximum gate operations per circuit. A conditional block counts as
+    #: both branches, nested blocks included (§4.1).
     max_circuit_ops: int | None = None
     features: list[str] = field(default_factory=list)
     noise_profile: NoiseProfile | None = None
@@ -420,8 +422,8 @@ class ValidationResult:
 class Counts:
     """Measurement counts from circuit execution.
 
-    Bitstring ordering follows OpenQASM 3 convention:
-    rightmost bit = lowest qubit index.
+    Bitstring ordering (§6.2): rightmost bit = lowest classical bit
+    index. If a classical bit is written more than once, the last write wins.
     """
 
     _counts: dict[str, int] = field(default_factory=dict)
@@ -528,6 +530,8 @@ class Backend(ABC, Generic[C]):
         shot count vs ``capabilities().max_shots``, gate support vs
         ``capabilities().gate_set``, and — if ``capabilities().max_circuit_ops``
         is set — total operation count vs that limit.
+        Classical feed-forward MUST be rejected unless the backend advertises
+        ``"dynamic_circuits"`` (§4.1.1).
         """
         ...
 
